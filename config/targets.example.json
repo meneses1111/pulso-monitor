@@ -1,0 +1,12 @@
+{
+  "interval_seconds": 5,
+  "timeout_seconds": 3,
+  "failure_threshold": 2,
+  "targets": [
+    {
+      "id": "turnos-api",
+      "name": "Turnos API",
+      "url": "http://127.0.0.1:8088/api/v1/resources"
+    }
+  ]
+}
