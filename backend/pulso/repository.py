@@ -123,7 +123,8 @@ class Repository:
                     """
                     SELECT i.id, s.name AS service_name, i.service_id, i.opened_at, i.closed_at
                     FROM incident i JOIN service s ON s.id = i.service_id
-                    WHERE i.service_id = ANY(%s) ORDER BY i.opened_at DESC, i.id DESC LIMIT 20
+                    WHERE i.service_id = ANY(%s)
+                    ORDER BY (i.closed_at IS NOT NULL), i.opened_at DESC, i.id DESC LIMIT 30
                     """,
                     (ids,),
                 )
