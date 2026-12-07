@@ -9,7 +9,7 @@ def main():
     config = uvicorn.Config(
         "pulso.main:create_app",
         factory=True,
-        host="127.0.0.1",
+        host=os.getenv("PULSO_BIND_ADDRESS", "127.0.0.1"),
         port=int(os.getenv("UVICORN_PORT", "8091")),
         access_log=False,
     )

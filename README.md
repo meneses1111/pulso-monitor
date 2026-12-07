@@ -59,6 +59,8 @@ La configuración incluida toma como referencia Turnos API en `http://127.0.0.1:
 
 ## Verificación
 
+Consulta la [guía de despliegue en contenedores](docs/despliegue.md) para conectar Pulso a un PostgreSQL propio y a una instancia de Turnos.
+
 Define `PULSO_TEST_DSN` con la conexión de `pulso_test`. Ruff valida estilo, pytest verifica lógica y persistencia con PostgreSQL, y Playwright comprueba la demo en un navegador real.
 
 ```powershell
