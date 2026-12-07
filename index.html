@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#132b23">
+<title>Pulso Monitor · Portafolio</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./demo.js"></script>
+</head>
+<body>
+<a href="#contenido" class="skip">Ir al contenido</a>
+<header><div class="bar"><strong>Pulso Monitor</strong><nav aria-label="Portafolio"><a href="../turnos-api/">Turnos API</a><a href="https://github.com/meneses1111">GitHub</a></nav></div></header>
+<main id="contenido">
+<h1>De la caída a la recuperación</h1>
+<p class="lede">Demostración de observabilidad con Python, Vue y PostgreSQL. Recorre un incidente registrado al detener y reiniciar una instancia de Turnos API.</p>
+<section class="card" aria-labelledby="incident-title">
+<h2 id="incident-title">Turnos API · Incidente de demostración</h2>
+<p>Registro del 6 de diciembre de 2026, hora de Colombia. La reproducción resume las transiciones observadas en el entorno de prueba.</p>
+<ol class="timeline" id="timeline">
+<li>En línea · la API respondía HTTP 200.</li>
+<li>21:29:54 · Pulso detectó dos fallos consecutivos y abrió el incidente.</li>
+<li>21:30:22 · Turnos volvió a responder HTTP 200 y Pulso cerró el mismo incidente.</li>
+</ol>
+<div class="actions"><button id="run" type="button">Reproducir el incidente</button><span id="status" role="status"></span></div>
+</section>
+<section class="card" aria-labelledby="capture-title">
+<h2 id="capture-title">Captura del panel después de la recuperación</h2>
+<img src="./recuperacion.png" width="1440" height="940" alt="Turnos API en línea y el mismo incidente marcado como recuperado en el historial de Pulso.">
+<div class="actions"><a href="https://github.com/meneses1111/pulso-monitor#monitorear-turnos-api">Repetir la verificación</a><a href="https://github.com/meneses1111/pulso-monitor/actions/runs/47736442359">Ver pruebas en GitHub</a></div>
+</section>
+</main>
+</body></html>
