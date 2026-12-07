@@ -59,3 +59,18 @@ jobs:
         run: |
           npx playwright install --with-deps chromium
           npm run test:e2e
+      - name: Verificar la imagen de despliegue
+        run: |
+          docker build --tag pulso-portfolio .
+          docker run --detach --rm --name pulso-portfolio --network host \
+            --env PULSO_DSN="$PULSO_TEST_DSN" --env UVICORN_PORT=8091 pulso-portfolio
+          trap 'docker stop pulso-portfolio' EXIT
+          for attempt in {1..25}; do
+            if curl --fail --silent http://127.0.0.1:8091/api/health >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:8091/api/health
+          curl --fail --silent http://127.0.0.1:8091/ | grep -q 'Pulso'
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:8091/api/demo)" = 404
