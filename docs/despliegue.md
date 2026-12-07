@@ -1,5 +1,13 @@
 # Desplegar Pulso y Turnos en un servidor
 
+## Render · demostración
+
+El [Blueprint de Render](../render.yaml) crea dos servicios y una base PostgreSQL dedicada con el plan gratuito. Los datos de Turnos se guardan en el esquema `turnos` y los de Pulso en `public`. La base acepta conexiones por la red interna de Render. El entorno público de Turnos permite consultar salas y disponibilidad, y la [demo de concurrencia](https://meneses1111.github.io/turnos-api/) muestra una reserva ejecutada en el entorno de prueba.
+
+Abre [Desplegar en Render](https://render.com/deploy?repo=https%3A%2F%2Fgithub.com%2Fmeneses1111%2Fpulso-monitor) para revisar los recursos del Blueprint. Comprueba después el catálogo de Turnos y el panel de Pulso. El plan gratuito suspende los servicios inactivos y su base PostgreSQL caduca a los 30 días. [Límites del plan gratuito](https://render.com/docs/free)
+
+## Servidor propio
+
 Usa bases de datos de demostración separadas. Las dos aplicaciones aplican sus migraciones al iniciar. Un entorno nuevo de Turnos incluye dos salas ficticias. El historial comienza cuando Pulso se conecta a su base y comprueba el servicio.
 
 ## Turnos API

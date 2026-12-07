@@ -1,0 +1,72 @@
+services:
+  - type: web
+    name: meneses-turnos-demo
+    repo: https://github.com/meneses1111/turnos-api
+    branch: main
+    runtime: docker
+    plan: free
+    region: virginia
+    autoDeployTrigger: "off"
+    healthCheckPath: /api/v1/resources
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: TURNOS_DB_SCHEMA
+        value: turnos
+      - key: TURNOS_RESERVATIONS_ENABLED
+        value: "false"
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Xmx256m -XX:ActiveProcessorCount=2"
+      - key: TURNOS_DB_HOST
+        fromDatabase:
+          name: meneses-portfolio-demo-db
+          property: host
+      - key: TURNOS_DB_PORT
+        fromDatabase:
+          name: meneses-portfolio-demo-db
+          property: port
+      - key: TURNOS_DB_NAME
+        fromDatabase:
+          name: meneses-portfolio-demo-db
+          property: database
+      - key: TURNOS_DB_USER
+        fromDatabase:
+          name: meneses-portfolio-demo-db
+          property: user
+      - key: TURNOS_DB_PASSWORD
+        fromDatabase:
+          name: meneses-portfolio-demo-db
+          property: password
+  - type: web
+    name: meneses-pulso-demo
+    repo: https://github.com/meneses1111/pulso-monitor
+    branch: main
+    runtime: docker
+    plan: free
+    region: virginia
+    autoDeployTrigger: "off"
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "8091"
+      - key: PULSO_CONFIG
+        value: /app/config/targets.render.json
+      - key: PGOPTIONS
+        value: "-c search_path=public"
+      - key: PULSO_TURNOS_URL
+        fromService:
+          type: web
+          name: meneses-turnos-demo
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: PULSO_DSN
+        fromDatabase:
+          name: meneses-portfolio-demo-db
+          property: connectionString
+databases:
+  - name: meneses-portfolio-demo-db
+    databaseName: portfolio_demo
+    user: portfolio_demo
+    plan: free
+    region: virginia
+    postgresMajorVersion: "18"
+    ipAllowList: []

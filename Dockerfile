@@ -11,7 +11,7 @@ COPY --from=ghcr.io/astral-sh/uv:0.13.13 /uv /usr/local/bin/uv
 COPY pyproject.toml uv.lock ./
 RUN uv sync --locked --no-dev
 COPY backend/ backend/
-COPY config/targets.example.json config/
+COPY config/targets.example.json config/targets.render.json config/
 COPY --from=frontend /build/dist frontend/dist
 ENV PULSO_BIND_ADDRESS=0.0.0.0 UVICORN_PORT=8091 PYTHONUNBUFFERED=1
 USER 10001

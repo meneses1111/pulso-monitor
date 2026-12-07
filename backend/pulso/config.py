@@ -50,9 +50,23 @@ class Settings:
         demo_port = (
             int(os.getenv("UVICORN_PORT", "8091")) if os.getenv("PULSO_DEMO") == "1" else None
         )
+        schedule = Schedule.model_validate_json(path.read_bytes())
+        if turnos_url := os.getenv("PULSO_TURNOS_URL"):
+            target = Target(
+                id="turnos-api",
+                name="Turnos API",
+                url=turnos_url.rstrip("/") + "/api/v1/resources",
+            )
+            other_targets = [item for item in schedule.targets if item.id != target.id]
+            schedule = Schedule.model_validate(
+                {
+                    **schedule.model_dump(),
+                    "targets": [*other_targets, target],
+                }
+            )
         return cls(
             os.environ["PULSO_DSN"],
-            Schedule.model_validate_json(path.read_bytes()),
+            schedule,
             demo_port=demo_port,
         )
 
