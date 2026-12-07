@@ -12,6 +12,14 @@ El panel muestra el estado de los servicios, el porcentaje de comprobaciones sat
 
 En modo demo, pulsa **Simular caída**. El servicio de demostración responderá `503` y aparecerá un incidente tras dos fallos consecutivos. Pulsa **Restaurar servicio** y Pulso cerrará el mismo incidente cuando vuelva a obtener un `200`. Los valores que aparecen en el panel vienen de las comprobaciones ejecutadas.
 
+### Monitorear Turnos API
+
+La prueba de integración usa una instancia de [Turnos API](https://github.com/meneses1111/turnos-api) con PostgreSQL y datos ficticios. Pulso consultó su catálogo HTTP, pasó a **Fuera de línea** después de dos fallos consecutivos al detener la API y cerró ese mismo incidente al recibir un `200` tras reiniciarla.
+
+![Pulso muestra Turnos API en línea y el incidente como recuperado](docs/demo/turnos-recuperado.png)
+
+Para repetir el recorrido, inicia Turnos en el puerto 8088, inicia Pulso con su configuración incluida y espera hasta que Turnos figure en línea. Desde Turnos, ejecuta `docker compose stop turnos`. Cuando Pulso muestre un incidente activo, ejecuta `docker compose start turnos` y comprueba que el incidente aparezca como recuperado.
+
 ## Instalación local
 
 Necesitas Python 3.13, uv, Node.js 24 y PostgreSQL 18. Crea un rol para Pulso y una base vacía de aplicación. La base de pruebas es independiente. Ejecuta los comandos con la cuenta administradora de PostgreSQL y las herramientas `createuser` y `createdb` en `PATH`.
