@@ -51,6 +51,8 @@ services:
         value: "8091"
       - key: PULSO_CONFIG
         value: /app/config/targets.render.json
+      - key: PGOPTIONS
+        value: "-c search_path=public"
       - key: PULSO_TURNOS_URL
         fromService:
           type: web
@@ -63,6 +65,7 @@ services:
 databases:
   - name: meneses-portfolio-demo-db
     databaseName: portfolio_demo
+    user: portfolio_demo
     plan: free
     region: virginia
     postgresMajorVersion: "18"
